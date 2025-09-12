@@ -9,6 +9,7 @@ from isaaclab.utils import configclass
 from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR
 
 ASSET_DIR = f"{ISAACLAB_NUCLEUS_DIR}/Factory"
+ASSET_DIR1 = "D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile"
 
 
 @configclass
@@ -86,18 +87,18 @@ class FactoryTask:
 
 @configclass
 class Peg8mm(HeldAssetCfg):
-    usd_path = f"{ASSET_DIR}/factory_peg_8mm.usd"
-    diameter = 0.007986
-    height = 0.050
-    mass = 0.019
+    usd_path = f"{ASSET_DIR1}/Wasserpumpe_Impeller_vereinfacht.usdc"
+    diameter = 0.048
+    height = 0.040
+    mass = 0.075
 
 
 @configclass
 class Hole8mm(FixedAssetCfg):
-    usd_path = f"{ASSET_DIR}/factory_hole_8mm.usd"
-    diameter = 0.0081
-    height = 0.025
-    base_height = 0.0
+    usd_path = f"{ASSET_DIR1}/WGehäuse_2.usdc"
+    diameter = 0.049
+    height = 0.040
+    base_height = 0.0 
 
 
 @configclass
