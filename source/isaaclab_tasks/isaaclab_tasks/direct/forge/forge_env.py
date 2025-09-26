@@ -292,7 +292,7 @@ class ForgeEnv(FactoryEnv):
 
         yaw_action = (fingertip_yaw_bolt + np.deg2rad(180.0)) / np.deg2rad(270.0) * 2.0 - 1.0
         self.actions[:, 5] = self.prev_actions[:, 5] = yaw_action
-        self.actions[:, 6] = self.prev_actions[:, 6] = -1.0
+        self.actions[:, 6] = self.prev_actions[:, 6] = -1.0        ###########'''
 
         # EMA randomization.
         ema_rand = torch.rand((self.num_envs, 1), dtype=torch.float32, device=self.device)

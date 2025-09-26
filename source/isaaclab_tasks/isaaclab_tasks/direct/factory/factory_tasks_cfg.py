@@ -89,7 +89,7 @@ class FactoryTask:
 class Peg8mm(HeldAssetCfg):
     usd_path = f"{ASSET_DIR1}/Wasserpumpe_Impeller_vereinfacht.usdc"
     diameter = 0.048
-    height = 0.040
+    height = 0.05
     mass = 0.075
 
 
@@ -97,7 +97,7 @@ class Peg8mm(HeldAssetCfg):
 class Hole8mm(FixedAssetCfg):
     usd_path = f"{ASSET_DIR1}/WGehäuse_2.usdc"
     diameter = 0.049
-    height = 0.040
+    height = 0.07
     base_height = 0.0 
 
 

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="franka_mimic">
+  <joint name="force_sensor_joint" type="fixed">
+    <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+    <parent link="force_sensor"/>
+    <child link="panda_hand"/>
+  </joint>
+  <joint name="panda_finger_joint1" type="prismatic">
+    <origin xyz="0. 0. 0.0584" rpy="0. 0. 0."/>
+    <parent link="panda_hand"/>
+    <child link="panda_leftfinger"/>
+    <axis xyz="0. 1. 0."/>
+    <limit lower="0." upper="0.04" effort="70." velocity="0.05"/>
+  </joint>
+  <joint name="panda_finger_joint2" type="prismatic">
+    <origin xyz="0. 0. 0.0584" rpy="3.1415927 0. 0. "/>
+    <parent link="panda_hand"/>
+    <child link="panda_rightfinger"/>
+    <axis xyz="0. 1. 0."/>
+    <limit lower="0." upper="0.04" effort="0." velocity="0.04"/>
+  </joint>
+  <joint name="panda_fingertip_centered_joint" type="fixed">
+    <origin xyz="0. 0. 0.112071" rpy="0. 0. 0."/>
+    <parent link="panda_hand"/>
+    <child link="panda_fingertip_centered"/>
+  </joint>
+  <joint name="panda_hand_joint" type="fixed">
+    <origin xyz="-0. 0. 0.107" rpy="-0.0000001 -0.0000001 -0.7853982"/>
+    <parent link="panda_link7"/>
+    <child link="force_sensor"/>
+  </joint>
+  <joint name="panda_joint1" type="revolute">
+    <origin xyz="0. 0. 0.333" rpy="0. 0. 0."/>
+    <parent link="panda_link0"/>
+    <child link="panda_link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.8972998" upper="2.8972998" effort="87." velocity="2.1749999"/>
+  </joint>
+  <joint name="panda_joint2" type="revolute">
+    <origin xyz="0. 0. 0." rpy="-1.5707964 0. 0. "/>
+    <parent link="panda_link1"/>
+    <child link="panda_link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.7627999" upper="1.7627999" effort="87." velocity="2.1749999"/>
+  </joint>
+  <joint name="panda_joint3" type="revolute">
+    <origin xyz="0. -0.316 0. " rpy="1.5707963 0. 0. "/>
+    <parent link="panda_link2"/>
+    <child link="panda_link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.8972998" upper="2.8972998" effort="87." velocity="2.1749999"/>
+  </joint>
+  <joint name="panda_joint4" type="revolute">
+    <origin xyz="0.0825 0. -0. " rpy="1.5707964 0. 0. "/>
+    <parent link="panda_link3"/>
+    <child link="panda_link4"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.0717997" upper="-0.0698" effort="87." velocity="2.1749999"/>
+  </joint>
+  <joint name="panda_joint5" type="revolute">
+    <origin xyz="-0.0825 0.384 0.0000001" rpy="-1.5707961 0. 0. "/>
+    <parent link="panda_link4"/>
+    <child link="panda_link5"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.8972998" upper="2.8972998" effort="12." velocity="2.6099999"/>
+  </joint>
+  <joint name="panda_joint6" type="revolute">
+    <origin xyz="0. 0. 0." rpy="1.5707961 0. 0. "/>
+    <parent link="panda_link5"/>
+    <child link="panda_link6"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.0175" upper="3.7525" effort="12." velocity="2.6099999"/>
+  </joint>
+  <joint name="panda_joint7" type="revolute">
+    <origin xyz="0.088 0. 0. " rpy="1.5707965 0. 0. "/>
+    <parent link="panda_link6"/>
+    <child link="panda_link7"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.8972998" upper="2.8972998" effort="12." velocity="2.6099999"/>
+  </joint>
+  <joint name="root_joint" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="panda"/>
+    <child link="panda_link0"/>
+  </joint>
+  <link name="force_sensor">
+    <visual>
+      <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.01"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda"/>
+  <link name="panda_fingertip_centered"/>
+  <link name="panda_hand">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_hand_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_hand_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_leftfinger">
+    <visual>
+      <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_leftfinger_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_leftfinger_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link0">
+    <inertial>
+      <origin xyz="-0.041018 -0.00014 0.049974" rpy="0. 0. 0."/>
+      <mass value="0.629769"/>
+      <inertia ixx="0.00315" ixy="0.0000008" ixz="0.00015" iyy="0.00388" iyz="0.0000082" izz="0.004285"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link0_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link0_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link1">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link1_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link2">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link3">
+    <visual>
+      <origin xyz="0. 0. -0." rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link4">
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="1.5707966 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link4_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="0.0000002 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link4_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link5">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707961 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link5_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0.0000002 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link5_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link6">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="1.5707966 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link6_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0.0000002 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link6_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link7">
+    <inertial>
+      <origin xyz="0.009993 0.0102454 0.0790851" rpy="0. 0. 0."/>
+      <mass value="0.4301595"/>
+      <inertia ixx="0.0002834" ixy="0.000003" ixz="0.0000174" iyy="0.0005814" iyz="0.0000547" izz="0.0005819"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="1.5707961 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link7_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="-0.0000002 0. 0. "/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_link7_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_rightfinger">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="3.1415927 0. 3.1415925"/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_rightfinger_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="3.1415927 0. 3.1415925"/>
+      <geometry>
+        <mesh filename="file://D:/Yamen_Al_Ahmad/Isaaclab_Isaacsim.5.0/IsaacLab/USD_Bauteile/meshes/panda_rightfinger_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

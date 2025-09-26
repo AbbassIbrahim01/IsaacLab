@@ -14,7 +14,7 @@ from .factory_env_cfg import FactoryTaskGearMeshCfg, FactoryTaskNutThreadCfg, Fa
 ##
 
 gym.register(
-    id="Isaac-Factory-PegInsert-Direct-v0",
+    id="Isaac-Factory.vorlage-PegInsert-Direct-v0",
     entry_point="isaaclab_tasks.direct.factory:FactoryEnv",
     disable_env_checker=True,
     kwargs={
